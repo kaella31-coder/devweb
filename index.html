@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ineza's Portfolio - Multi-Page Website</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<!-- HEADER WITH NAVIGATION -->
+	<header>
+		<div class="header-content">
+			<div class="logo">🌟 Ineza's Portfolio</div>
+			<nav>
+				<a href="#home">Home</a>
+				<a href="#about">About</a>
+				<a href="#inspiration">Inspiration</a>
+				<a href="#skills">Skills</a>
+				<a href="#interests">Interests</a>
+				<a href="#projects">Projects</a>
+				<a href="#game">Game</a>
+				<a href="#leaderboard">Leaderboard</a>
+				<a href="#feedback">Feedback</a>
+				<a href="#bibliography">Bibliography</a>
+			</nav>
+			<button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+		</div>
+	</header>
+
+	<div class="container">
+		<!-- SECTION 1: HOME/HERO -->
+		<section class="hero" id="home">
+			<h1>Welcome to My Portfolio! 👋</h1>
+			<p>Explore my journey, skills, and projects</p>
+			<p style="font-size: 14px; opacity: 0.8;">Scroll down to discover more about me</p>
+		</section>
+
+		<!-- SECTION 2: ABOUT ME -->
+		<section id="about">
+			<h2>📖 About Me</h2>
+			<div class="about-content">
+				<p>
+					Hi! I'm Ineza Mwizerwa Kaella, a passionate learner and creative thinker. I love exploring new ideas, solving problems, and bringing my imagination to life through technology and art. My journey has been filled with exciting projects and continuous learning.
+				</p>
+				<p>
+					I believe in the power of curiosity and persistence. Whether it's coding, designing, or creating something new, I approach every challenge with enthusiasm and determination.
+				</p>
+			</div>
+		</section>
+
+		<!-- SECTION 3: INSPIRATION CAROUSEL (6 PEOPLE) -->
+		<section class="carousel-section" id="inspiration">
+			<h2>✨ Inspirational Stories</h2>
+			<p style="text-align: center; margin-bottom: 20px; opacity: 0.9;">
+				People who inspire me and their incredible journeys
+			</p>
+			<div class="carousel">
+				<div class="carousel-slides">
+					<!-- Slide 1: Paul Kagame -->
+					<div class="slide active">
+						<div class="slide-content">
+							<h3>Paul Kagame</h3>
+							<p>
+								President of Rwanda, visionary leader who transformed Rwanda into a beacon of progress in Africa. His dedication to education, technology, and sustainable development inspires millions.
+							</p>
+							<p><strong>Key Lesson:</strong> Vision and determination can transform a nation.</p>
+						</div>
+					</div>
+
+					<!-- Slide 2: Elon Musk -->
+					<div class="slide">
+						<div class="slide-content">
+							<h3>Elon Musk</h3>
+							<p>
+								Entrepreneur and innovator behind Tesla, SpaceX, and Neuralink. His bold vision for sustainable energy and space exploration pushes the boundaries of what's possible.
+							</p>
+							<p><strong>Key Lesson:</strong> Dream big and work relentlessly to achieve your goals.</p>
+						</div>
+					</div>
+
+					<!-- Slide 3: Oprah Winfrey -->
+					<div class="slide">
+						<div class="slide-content">
+							<h3>Oprah Winfrey</h3>
+							<p>
+								Media mogul and philanthropist who rose from poverty to become one of the most influential women in the world. Her commitment to education and empowerment is remarkable.
+							</p>
+							<p><strong>Key Lesson:</strong> Your past doesn't define your future.</p>
+						</div>
+					</div>
+
+					<!-- Slide 4: Sara Blakely -->
+					<div class="slide">
+						<div class="slide-content">
+							<h3>Sara Blakely</h3>
+							<p>
+								Founder of Spanx, self-made billionaire who revolutionized the fashion industry. Her entrepreneurial spirit and innovation show that great ideas can come from anywhere.
+							</p>
+							<p><strong>Key Lesson:</strong> Innovation and persistence lead to success.</p>
+						</div>
+					</div>
+
+					<!-- Slide 5: Melanie Perkins -->
+					<div class="slide">
+						<div class="slide-content">
+							<h3>Melanie Perkins</h3>
+							<p>
+								Co-founder of Canva, making design accessible to everyone. Her mission to democratize design shows the power of solving real problems with technology.
+							</p>
+							<p><strong>Key Lesson:</strong> Solve problems that matter to people.</p>
+						</div>
+					</div>
+
+					<!-- Slide 6: Howard Schultz -->
+					<div class="slide">
+						<div class="slide-content">
+							<h3>Howard Schultz</h3>
+							<p>
+								Former CEO of Starbucks who transformed a small coffee company into a global phenomenon. His focus on employee welfare and customer experience is inspiring.
+							</p>
+							<p><strong>Key Lesson:</strong> Build a company with purpose and values.</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Carousel Controls -->
+				<button class="carousel-btn prev" onclick="changeInspirationSlide(-1)">❮</button>
+				<button class="carousel-btn next" onclick="changeInspirationSlide(1)">❯</button>
+			</div>
+
+			<!-- Carousel Dots -->
+			<div class="carousel-dots">
+				<span class="dot active" onclick="currentInspirationSlide(1)"></span>
+				<span class="dot" onclick="currentInspirationSlide(2)"></span>
+				<span class="dot" onclick="currentInspirationSlide(3)"></span>
+				<span class="dot" onclick="currentInspirationSlide(4)"></span>
+				<span class="dot" onclick="currentInspirationSlide(5)"></span>
+				<span class="dot" onclick="currentInspirationSlide(6)"></span>
+			</div>
+		</section>
+
+		<!-- SECTION 4: SKILLS -->
+		<section id="skills">
+			<h2>🎯 My Skills</h2>
+			<div class="skills-container">
+				<div class="skill-box">🧠 Critical Thinking</div>
+				<div class="skill-box">💡 Problem Solving</div>
+				<div class="skill-box">🗣️ Communication</div>
+				<div class="skill-box">📚 Learning</div>
+			</div>
+		</section>
+
+		<!-- SECTION 5: INTERESTS -->
+		<section id="interests">
+			<h2>❤️ My Interests</h2>
+			<div class="interests-grid">
+				<div class="interest-card">
+					<h3>📚 Reading</h3>
+					<p>Exploring new worlds through books and stories</p>
+				</div>
+				<div class="interest-card">
+					<h3>🎨 Arts</h3>
+					<p>Creating visual expressions and designs</p>
+				</div>
+				<div class="interest-card">
+					<h3>🎵 Music</h3>
+					<p>Enjoying melodies and rhythms</p>
+				</div>
+				<div class="interest-card">
+					<h3>⚽ Sports</h3>
+					<p>Staying active and healthy</p>
+				</div>
+				<div class="interest-card">
+					<h3>🌍 Exploration</h3>
+					<p>Discovering new places and cultures</p>
+				</div>
+				<div class="interest-card">
+					<h3>💻 Technology</h3>
+					<p>Building and creating with code</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- SECTION 6: PROJECTS CAROUSEL (3 PROJECTS) -->
+		<section class="carousel-section" id="projects">
+			<h2>🚀 My Projects</h2>
+			<p style="text-align: center; margin-bottom: 20px; opacity: 0.9;">
+				Check out the amazing projects I've created
+			</p>
+			<div class="carousel">
+				<div class="carousel-slides">
+					<!-- Project 1: Periodic Table -->
+					<div class="slide active">
+						<div class="project-image-placeholder">
+							<p style="font-size: 48px;">⚗️</p>
+						</div>
+						<div class="slide-content">
+							<h3>Periodic Table Project</h3>
+							<p>
+								A science project where I created a detailed periodic table element on vanilla paper. This project helped me understand the structure of elements and their properties in a creative way.
+							</p>
+							<p><strong>Skills Used:</strong> Research, Design, Creativity</p>
+						</div>
+					</div>
+
+					<!-- Project 2: Wooden Lamp -->
+					<div class="slide">
+						<div class="project-image-placeholder">
+							<p style="font-size: 48px;">💡</p>
+						</div>
+						<div class="slide-content">
+							<h3>DIY Wooden Lamp</h3>
+							<p>
+								A DIY project where I built a wooden lamp that holds a jar with a lamp inside. This project combined woodworking skills with creative design to create a functional and beautiful piece.
+							</p>
+							<p><strong>Skills Used:</strong> Woodworking, Design, Problem Solving</p>
+						</div>
+					</div>
+
+					<!-- Project 3: Portfolio Website -->
+					<div class="slide">
+						<div class="project-image-placeholder">
+							<p style="font-size: 48px;">🌐</p>
+						</div>
+						<div class="slide-content">
+							<h3>Portfolio Website</h3>
+							<p>
+								This website! A multi-page portfolio built with HTML, CSS, and JavaScript. It showcases my skills, projects, and interests with interactive features like carousels, dark mode, and a tic-tac-toe game.
+							</p>
+							<p><strong>Skills Used:</strong> Web Development, JavaScript, UI/UX Design</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Carousel Controls -->
+				<button class="carousel-btn prev" onclick="changeProjectSlide(-1)">❮</button>
+				<button class="carousel-btn next" onclick="changeProjectSlide(1)">❯</button>
+			</div>
+
+			<!-- Carousel Dots -->
+			<div class="carousel-dots">
+				<span class="dot active" onclick="currentProjectSlide(1)"></span>
+				<span class="dot" onclick="currentProjectSlide(2)"></span>
+				<span class="dot" onclick="currentProjectSlide(3)"></span>
+			</div>
+		</section>
+
+		<!-- SECTION 7: GAME MODE SELECTION -->
+		<section id="game">
+			<h2>🎮 Tic-Tac-Toe Game</h2>
+			<p style="text-align: center; margin-bottom: 30px; font-size: 16px; opacity: 0.9;">
+				Play against AI with 3 difficulty levels, challenge a friend, or join a game with a code!
+			</p>
+			<div class="mode-selection">
+				<div class="mode-card" onclick="startGame('ai')">
+					<h3>🤖 Play vs AI</h3>
+					<p>Challenge the computer!</p>
+				</div>
+				<div class="mode-card" onclick="startGame('multiplayer')">
+					<h3>👥 Create Game</h3>
+					<p>Share code with friends!</p>
+				</div>
+				<div class="mode-card" onclick="startGame('join')">
+					<h3>🔗 Join Game</h3>
+					<p>Enter a friend's code!</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- GAME SECTION (Hidden until game starts) -->
+		<section id="gameSection" style="display: none;">
+			<!-- Game content will be generated by JavaScript -->
+		</section>
+
+		<!-- SECTION 8: LEADERBOARD -->
+		<section id="leaderboard">
+			<h2>🏆 Leaderboard</h2>
+			<p style="text-align: center; margin-bottom: 20px; opacity: 0.9;">
+				Top players and their scores
+			</p>
+			<table class="leaderboard-table">
+				<thead>
+					<tr>
+						<th>Rank</th>
+						<th>Player Name</th>
+						<th>Score</th>
+						<th>Time</th>
+					</tr>
+				</thead>
+				<tbody id="leaderboardBody">
+					<tr>
+						<td>1</td>
+						<td>Champion</td>
+						<td>100</td>
+						<td>--:--:--</td>
+					</tr>
+					<tr>
+						<td>2</td>
+						<td>Player 2</td>
+						<td>80</td>
+						<td>--:--:--</td>
+					</tr>
+					<tr>
+						<td>3</td>
+						<td>Player 3</td>
+						<td>60</td>
+						<td>--:--:--</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<!-- SECTION 9: FEEDBACK & COMMENTS -->
+		<section id="feedback">
+			<h2>💬 Feedback & Comments</h2>
+			<p style="text-align: center; margin-bottom: 20px; opacity: 0.9;">
+				Share your thoughts and feedback about my portfolio!
+			</p>
+			<div class="comments-section">
+				<div class="comment-input">
+					<textarea id="commentText" placeholder="Write your feedback here..."></textarea>
+					<button class="btn" onclick="submitComment()">Submit</button>
+				</div>
+				<div class="comments-list" id="commentsList">
+					<!-- Comments will appear here -->
+				</div>
+			</div>
+		</section>
+
+		<!-- SECTION 10: BIBLIOGRAPHY -->
+		<section id="bibliography">
+			<div class="bibliography-content">
+				<h3>📚 Bibliography & Credits</h3>
+				<p>
+					This portfolio website was created as a comprehensive project to showcase my skills, interests, and projects. Below are the resources and inspirations that contributed to this work.
+				</p>
+
+				<h4>🌟 Inspirational Figures</h4>
+				<ul>
+					<li>Paul Kagame - President of Rwanda, visionary leader</li>
+					<li>Elon Musk - Entrepreneur and innovator</li>
+					<li>Oprah Winfrey - Media mogul and philanthropist</li>
+					<li>Sara Blakely - Founder of Spanx</li>
+					<li>Melanie Perkins - Co-founder of Canva</li>
+					<li>Howard Schultz - Former CEO of Starbucks</li>
+				</ul>
+
+				<h4>💻 Technologies Used</h4>
+				<ul>
+					<li>HTML5 - Structure and content</li>
+					<li>CSS3 - Styling and responsive design</li>
+					<li>JavaScript - Interactivity and game logic</li>
+					<li>Firebase - Backend services (optional)</li>
+				</ul>
+
+				<h4>🎨 Design Inspiration</h4>
+				<ul>
+					<li>Modern web design principles</li>
+					<li>User experience best practices</li>
+					<li>Accessibility standards</li>
+					<li>Responsive design patterns</li>
+				</ul>
+
+				<h4>📖 Learning Resources</h4>
+				<ul>
+					<li>MDN Web Docs - Web development documentation</li>
+					<li>CSS-Tricks - CSS and design articles</li>
+					<li>JavaScript.info - JavaScript learning guide</li>
+					<li>Codecademy - Interactive coding courses</li>
+				</ul>
+
+				<h4>🙏 Special Thanks</h4>
+				<p>
+					I would like to thank all the educators, mentors, and peers who have supported me throughout this journey. Their guidance and encouragement have been invaluable in creating this portfolio.
+				</p>
+
+				<p style="margin-top: 30px; font-size: 14px; opacity: 0.8;">
+					<strong>Created by:</strong> Ineza Mwizerwa Kaella<br>
+					<strong>Last Updated:</strong> 2025<br>
+					<strong>Email:</strong> ineza.kaella31@ntare-louisenlund.org
+				</p>
+			</div>
+		</section>
+	</div>
+
+	<!-- FOOTER -->
+	<footer>
+		<p>&copy; 2025 Ineza's Portfolio. All rights reserved.</p>
+		<p>Built with ❤️ using HTML, CSS, and JavaScript</p>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>

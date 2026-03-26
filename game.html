@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tic-Tac-Toe Game - Ineza's Portfolio</title>
+	<link rel="stylesheet" href="styles.css">
+	<style>
+		.game-section {
+			background: #f5f1ed;
+			padding: 40px;
+			border-radius: 12px;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+			border: 1px solid #e8dcc8;
+		}
+
+		body.dark-mode .game-section {
+			background: #3a3a3a;
+			border-color: #555;
+		}
+
+		.menu {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 20px;
+			margin-bottom: 40px;
+		}
+
+		.menu-btn {
+			background: linear-gradient(135deg, #a89080 0%, #c4b4a4 100%);
+			color: #f5f1ed;
+			padding: 20px;
+			border: none;
+			border-radius: 10px;
+			font-size: 18px;
+			font-weight: bold;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+		}
+
+		.menu-btn:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+		}
+
+		body.dark-mode .menu-btn {
+			background: linear-gradient(135deg, #6b5b4a 0%, #8b7b6a 100%);
+		}
+
+		.game-container {
+			display: none;
+			text-align: center;
+		}
+
+		.game-container.active {
+			display: block;
+		}
+
+		.game-info {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 20px;
+			margin-bottom: 30px;
+		}
+
+		.info-box {
+			background: #e8dcc8;
+			padding: 15px;
+			border-radius: 8px;
+			border: 1px solid #c4b4a4;
+		}
+
+		body.dark-mode .info-box {
+			background: #4a4a4a;
+			border-color: #666;
+		}
+
+		.info-label {
+			font-size: 14px;
+			color: #8b7b6a;
+			margin-bottom: 5px;
+		}
+
+		body.dark-mode .info-label {
+			color: #a89080;
+		}
+
+		.info-value {
+			font-size: 24px;
+			font-weight: bold;
+			color: #a89080;
+		}
+
+		.board {
+			display: grid;
+			grid-template-columns: repeat(3, 100px);
+			gap: 10px;
+			margin: 30px auto;
+			background: #d4c4b0;
+			padding: 10px;
+			border-radius: 10px;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+		}
+
+		body.dark-mode .board {
+			background: #5a5a5a;
+		}
+
+		.cell {
+			width: 100px;
+			height: 100px;
+			background: #f5f1ed;
+			border: 2px solid #c4b4a4;
+			border-radius: 8px;
+			font-size: 36px;
+			font-weight: bold;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			color: #8b7b6a;
+		}
+
+		body.dark-mode .cell {
+			background: #3a3a3a;
+			border-color: #666;
+			color: #d4c4b0;
+		}
+
+		.cell:hover {
+			background: #e8dcc8;
+			transform: scale(1.05);
+		}
+
+		body.dark-mode .cell:hover {
+			background: #4a4a4a;
+		}
+
+		.status {
+			font-size: 20px;
+			font-weight: bold;
+			margin: 20px 0;
+			color: #8b7b6a;
+			min-height: 30px;
+		}
+
+		body.dark-mode .status {
+			color: #d4c4b0;
+		}
+
+		.button-group {
+			display: flex;
+			gap: 10px;
+			justify-content: center;
+			flex-wrap: wrap;
+			margin-top: 30px;
+		}
+
+		.back-btn {
+			background: #8b7b6a;
+			color: #f5f1ed;
+			padding: 10px 20px;
+			border: none;
+			border-radius: 20px;
+			cursor: pointer;
+			font-size: 14px;
+			transition: all 0.3s ease;
+			margin-bottom: 20px;
+		}
+
+		.back-btn:hover {
+			background: #a89080;
+			transform: translateY(-2px);
+		}
+
+		body.dark-mode .back-btn {
+			background: #6b5b4a;
+		}
+
+		.code-display {
+			background: #d4c4b0;
+			padding: 15px;
+			border-radius: 8px;
+			margin: 20px 0;
+			font-family: monospace;
+			font-size: 18px;
+			font-weight: bold;
+			color: #5a4a3a;
+			word-break: break-all;
+		}
+
+		body.dark-mode .code-display {
+			background: #5a5a5a;
+			color: #d4c4b0;
+		}
+
+		.leaderboard {
+			margin-top: 50px;
+			background: #e8dcc8;
+			padding: 30px;
+			border-radius: 10px;
+			border: 1px solid #c4b4a4;
+		}
+
+		body.dark-mode .leaderboard {
+			background: #4a4a4a;
+			border-color: #666;
+		}
+
+		.leaderboard h2 {
+			color: #8b7b6a;
+			margin-bottom: 20px;
+			font-size: 28px;
+		}
+
+		body.dark-mode .leaderboard h2 {
+			color: #d4c4b0;
+		}
+
+		.leaderboard-table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		.leaderboard-table th,
+		.leaderboard-table td {
+			padding: 12px;
+			text-align: left;
+			border-bottom: 1px solid #c4b4a4;
+		}
+
+		body.dark-mode .leaderboard-table th,
+		body.dark-mode .leaderboard-table td {
+			border-bottom-color: #666;
+		}
+
+		.leaderboard-table th {
+			background: #d4c4b0;
+			color: #5a4a3a;
+			font-weight: bold;
+		}
+
+		body.dark-mode .leaderboard-table th {
+			background: #5a5a5a;
+			color: #d4c4b0;
+		}
+
+		.input-group {
+			display: flex;
+			gap: 10px;
+			margin: 20px 0;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		input {
+			padding: 12px;
+			border: 2px solid #c4b4a4;
+			border-radius: 8px;
+			font-size: 16px;
+			background: #f5f1ed;
+			color: #5a4a3a;
+		}
+
+		body.dark-mode input {
+			background: #4a4a4a;
+			color: #d4c4b0;
+			border-color: #666;
+		}
+
+		@media (max-width: 768px) {
+			.board {
+				grid-template-columns: repeat(3, 80px);
+			}
+
+			.cell {
+				width: 80px;
+				height: 80px;
+				font-size: 28px;
+			}
+
+			.game-info {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="header-content">
+			<div class="logo">✨ Ineza's Portfolio</div>
+			<nav>
+				<a href="index.html">🏠 Home</a>
+				<a href="about.html">👤 About Me</a>
+				<a href="projects.html">🎨 Projects</a>
+				<a href="inspiration.html">💫 Inspiration</a>
+				<a href="game.html">🎮 Game</a>
+				<a href="contact.html">📧 Contact</a>
+			</nav>
+			<button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+		</div>
+	</header>
+
+	<div class="container">
+		<div class="game-section">
+			<!-- Main Menu -->
+			<div id="mainMenu" class="menu">
+				<button class="menu-btn" onclick="startAIGame('easy')">🤖 Easy AI</button>
+				<button class="menu-btn" onclick="startAIGame('medium')">🤖 Medium AI</button>
+				<button class="menu-btn" onclick="startAIGame('hard')">🤖 Hard AI</button>
+				<button class="menu-btn" onclick="showMultiplayerMenu()">👥 Multiplayer</button>
+			</div>
+
+			<!-- Multiplayer Menu -->
+			<div id="multiplayerMenu" style="display: none;">
+				<h2 style="color: #8b7b6a; margin-bottom: 20px;">Multiplayer Mode</h2>
+				<div class="input-group">
+					<button class="btn" onclick="createGame()">➕ Create Game</button>
+					<button class="btn" onclick="showJoinGame()">🔗 Join Game</button>
+					<button class="btn" onclick="backToMenu()">⬅️ Back</button>
+				</div>
+			</div>
+
+			<!-- Create Game -->
+			<div id="createGameSection" style="display: none;">
+				<h2 style="color: #8b7b6a; margin-bottom: 20px;">Create Game</h2>
+				<div class="input-group">
+					<input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+					<button class="btn" onclick="generateCode()">Generate Code</button>
+				</div>
+				<div id="codeSection" style="display: none;">
+					<p style="margin-bottom: 10px;">Share this code with your friend:</p>
+					<div class="code-display" id="gameCode"></div>
+					<p style="margin-top: 10px; font-size: 14px; color: #8b7b6a;">Waiting for friend to join...</p>
+					<button class="btn" onclick="backToMenu()" style="margin-top: 20px;">Cancel</button>
+				</div>
+			</div>
+
+			<!-- Join Game -->
+			<div id="joinGameSection" style="display: none;">
+				<h2 style="color: #8b7b6a; margin-bottom: 20px;">Join Game</h2>
+				<div class="input-group">
+					<input type="text" id="joinName" placeholder="Enter your name" maxlength="20">
+					<input type="text" id="joinCode" placeholder="Enter game code" maxlength="6">
+					<button class="btn" onclick="joinGame()">Join</button>
+				</div>
+				<button class="btn" onclick="backToMenu()" style="margin-top: 20px;">⬅️ Back</button>
+			</div>
+
+			<!-- Game Board -->
+			<div id="gameContainer" class="game-container">
+				<button class="back-btn" onclick="backToMenu()">⬅️ Back to Menu</button>
+				
+				<h2 id="gameTitle" style="color: #8b7b6a; margin-bottom: 20px;"></h2>
+
+				<div class="game-info">
+					<div class="info-box">
+						<div class="info-label">Player 1</div>
+						<div class="info-value" id="player1Name">You</div>
+					</div>
+					<div class="info-box">
+						<div class="info-label">Status</div>
+						<div class="status" id="status">Your Turn</div>
+					</div>
+					<div class="info-box">
+						<div class="info-label">Player 2</div>
+						<div class="info-value" id="player2Name">AI</div>
+					</div>
+				</div>
+
+				<div class="board" id="board">
+					<div class="cell" onclick="playerMove(0)"></div>
+					<div class="cell" onclick="playerMove(1)"></div>
+					<div class="cell" onclick="playerMove(2)"></div>
+					<div class="cell" onclick="playerMove(3)"></div>
+					<div class="cell" onclick="playerMove(4)"></div>
+					<div class="cell" onclick="playerMove(5)"></div>
+					<div class="cell" onclick="playerMove(6)"></div>
+					<div class="cell" onclick="playerMove(7)"></div>
+					<div class="cell" onclick="playerMove(8)"></div>
+				</div>
+
+				<div class="button-group">
+					<button class="btn" onclick="resetGame()">🔄 New Game</button>
+					<button class="btn" onclick="backToMenu()">⬅️ Back to Menu</button>
+				</div>
+			</div>
+
+			<!-- Leaderboard -->
+			<div class="leaderboard">
+				<h2>🏆 Leaderboard</h2>
+				<table class="leaderboard-table">
+					<thead>
+						<tr>
+							<th>Rank</th>
+							<th>Player Name</th>
+							<th>Points</th>
+							<th>Games</th>
+						</tr>
+					</thead>
+					<tbody id="leaderboardBody">
+						<tr>
+							<td colspan="4" style="text-align: center; color: #8b7b6a;">No games played yet</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+
+	<footer>
+		<p>&copy; 2024 Ineza's Portfolio. All rights reserved.</p>
+		<p>Built with HTML, CSS, and JavaScript</p>
+	</footer>
+
+	<script src="script.js"></script>
+	<script>
+		// Game Variables
+		let board = ['', '', '', '', '', '', '', '', ''];
+		let currentPlayer = 'X';
+		let gameActive = true;
+		let gameMode = 'ai';
+		let aiDifficulty = 'easy';
+		let playerName = 'Player';
+		let opponentName = 'AI';
+		let playerSymbol = 'X';
+		let opponentSymbol = 'O';
+		let gameCode = '';
+		let leaderboard = [];
+
+		// Load leaderboard from localStorage
+		function loadLeaderboard() {
+			const saved = localStorage.getItem('tictactoe-leaderboard');
+			if (saved) {
+				leaderboard = JSON.parse(saved);
+			}
+			updateLeaderboardDisplay();
+		}
+
+		// Save leaderboard to localStorage
+		function saveLeaderboard() {
+			localStorage.setItem('tictactoe-leaderboard', JSON.stringify(leaderboard));
+			updateLeaderboardDisplay();
+		}
+
+		// Update leaderboard display
+		function updateLeaderboardDisplay() {
+			const tbody = document.getElementById('leaderboardBody');
+			tbody.innerHTML = '';
+
+			if (leaderboard.length === 0) {
+				tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: #8b7b6a;">No games played yet</td></tr>';
+				return;
+			}
+
+			const sorted = [...leaderboard].sort((a, b) => b.points - a.points);
+			sorted.forEach((entry, index) => {
+				const row = document.createElement('tr');
+				row.innerHTML = `
+					<td>${index + 1}</td>
+					<td>${entry.name}</td>
+					<td>${entry.points}</td>
+					<td>${entry.games}</td>
+				`;
+				tbody.appendChild(row);
+			});
+		}
+
+		// Start AI Game
+		function startAIGame(difficulty) {
+			aiDifficulty = difficulty;
+			gameMode = 'ai';
+			playerName = prompt('Enter your name:') || 'Player';
+			opponentName = difficulty.charAt(0).toUpperCase() + difficulty.slice(1) + ' AI';
+			resetGame();
+			document.getElementById('mainMenu').style.display = 'none';
+			document.getElementById('gameContainer').classList.add('active');
+			updateGameDisplay();
+		}
+
+		// Show Multiplayer Menu
+		function showMultiplayerMenu() {
+			document.getElementById('mainMenu').style.display = 'none';
+			document.getElementById('multiplayerMenu').style.display = 'block';
+		}
+
+		// Create Game
+		function createGame() {
+			const name = document.getElementById('playerName').value.trim();
+			if (!name) {
+				alert('Please enter your name');
+				return;
+			}
+			playerName = name;
+			gameCode = generateRandomCode();
+			document.getElementById('gameCode').textContent = gameCode;
+			document.getElementById('codeSection').style.display = 'block';
+			document.getElementById('createGameSection').style.display = 'block';
+			document.getElementById('multiplayerMenu').style.display = 'none';
+		}
+
+		// Show Join Game
+		function showJoinGame() {
+			document.getElementById('multiplayerMenu').style.display = 'none';
+			document.getElementById('joinGameSection').style.display = 'block';
+		}
+
+		// Join Game
+		function joinGame() {
+			const name = document.getElementById('joinName').value.trim();
+			const code = document.getElementById('joinCode').value.trim().toUpperCase();
+
+			if (!name || !code) {
+				alert('Please enter your name and game code');
+				return;
+			}
+
+			playerName = name;
+			gameCode = code;
+			gameMode = 'multiplayer';
+			playerSymbol = 'O';
+			opponentSymbol = 'X';
+			opponentName = 'Friend';
+
+			document.getElementById('joinGameSection').style.display = 'none';
+			document.getElementById('gameContainer').classList.add('active');
+			updateGameDisplay();
+		}
+
+		// Generate Random Code
+		function generateRandomCode() {
+			return Math.random().toString(36).substring(2, 8).toUpperCase();
+		}
+
+		// Player Move
+		function playerMove(index) {
+			if (board[index] === '' && gameActive && currentPlayer === playerSymbol) {
+				board[index] = playerSymbol;
+				currentPlayer = opponentSymbol;
+				updateGameDisplay();
+				checkWinner();
+
+				if (gameMode === 'ai' && gameActive) {
+					setTimeout(aiMove, 500);
+				}
+			}
+		}
+
+		// AI Move
+		function aiMove() {
+			let bestMove = -1;
+
+			if (aiDifficulty === 'easy') {
+				bestMove = getRandomMove();
+			} else if (aiDifficulty === 'medium') {
+				bestMove = Math.random() > 0.5 ? getBestMove() : getRandomMove();
+			} else if (aiDifficulty === 'hard') {
+				bestMove = getBestMove();
+			}
+
+			if (bestMove !== -1) {
+				board[bestMove] = opponentSymbol;
+				currentPlayer = playerSymbol;
+				updateGameDisplay();
+				checkWinner();
+			}
+		}
+
+		// Get Random Move
+		function getRandomMove() {
+			const emptySpaces = board.map((cell, index) => cell === '' ? index : null).filter(val => val !== null);
+			return emptySpaces.length > 0 ? emptySpaces[Math.floor(Math.random() * emptySpaces.length)] : -1;
+		}
+
+		// Get Best Move (Minimax)
+		function getBestMove() {
+			let bestScore = -Infinity;
+			let move = -1;
+
+			for (let i = 0; i < 9; i++) {
+				if (board[i] === '') {
+					board[i] = opponentSymbol;
+					let score = minimax(board, 0, false);
+					board[i] = '';
+
+					if (score > bestScore) {
+						bestScore = score;
+						move = i;
+					}
+				}
+			}
+			return move;
+		}
+
+		// Minimax Algorithm
+		function minimax(board, depth, isMaximizing) {
+			let winner = checkWinnerQuiet();
+
+			if (winner === opponentSymbol) return 10 - depth;
+			if (winner === playerSymbol) return depth - 10;
+			if (!board.includes('')) return 0;
+
+			if (isMaximizing) {
+				let bestScore = -Infinity;
+				for (let i = 0; i < 9; i++) {
+					if (board[i] === '') {
+						board[i] = opponentSymbol;
+						let score = minimax(board, depth + 1, false);
+						board[i] = '';
+						bestScore = Math.max(score, bestScore);
+					}
+				}
+				return bestScore;
+			} else {
+				let bestScore = Infinity;
+				for (let i = 0; i < 9; i++) {
+					if (board[i] === '') {
+						board[i] = playerSymbol;
+						let score = minimax(board, depth + 1, true);
+						board[i] = '';
+						bestScore = Math.min(score, bestScore);
+					}
+				}
+				return bestScore;
+			}
+		}
+
+		// Check Winner (Quiet)
+		function checkWinnerQuiet() {
+			const winPatterns = [
+				[0, 1, 2], [3, 4, 5], [6, 7, 8],
+				[0, 3, 6], [1, 4, 7], [2, 5, 8],
+				[0, 4, 8], [2, 4, 6]
+			];
+
+			for (let pattern of winPatterns) {
+				if (board[pattern[0]] && board[pattern[0]] === board[pattern[1]] && board[pattern[1]] === board[pattern[2]]) {
+					return board[pattern[0]];
+				}
+			}
+			return null;
+		}
+
+		// Check Winner
+		function checkWinner() {
+			const winner = checkWinnerQuiet();
+
+			if (winner) {
+				gameActive = false;
+				const winnerName = winner === playerSymbol ? playerName : opponentName;
+				document.getElementById('status').textContent = `${winnerName} Won! 🎉`;
+				saveScore(winnerName, 10);
+				return;
+			}
+
+			if (!board.includes('')) {
+				gameActive = false;
+				document.getElementById('status').textContent = 'Draw! 🤝';
+				saveScore(playerName, 5);
+				saveScore(opponentName, 5);
+				return;
+			}
+		}
+
+		// Save Score
+		function saveScore(name, points) {
+			const existing = leaderboard.find(entry => entry.name === name);
+			if (existing) {
+				existing.points += points;
+				existing.games += 1;
+			} else {
+				leaderboard.push({ name, points, games: 1 });
+			}
+			saveLeaderboard();
+		}
+
+		// Update Game Display
+		function updateGameDisplay() {
+			const cells = document.querySelectorAll('.cell');
+			cells.forEach((cell, index) => {
+				cell.textContent = board[index];
+				cell.style.color = board[index] === 'X' ? '#a89080' : '#8b7b6a';
+			});
+
+			document.getElementById('player1Name').textContent = playerName;
+			document.getElementById('player2Name').textContent = opponentName;
+			document.getElementById('gameTitle').textContent = gameMode === 'ai' ? `Playing vs ${aiDifficulty.toUpperCase()} AI` : 'Multiplayer Game';
+
+			if (gameActive) {
+				const currentName = currentPlayer === playerSymbol ? playerName : opponentName;
+				document.getElementById('status').textContent = `${currentName}'s Turn`;
+			}
+		}
+
+		// Reset Game
+		function resetGame() {
+			board = ['', '', '', '', '', '', '', '', ''];
+			currentPlayer = playerSymbol;
+			gameActive = true;
+			updateGameDisplay();
+		}
+
+		// Back to Menu
+		function backToMenu() {
+			document.getElementById('mainMenu').style.display = 'grid';
+			document.getElementById('multiplayerMenu').style.display = 'none';
+			document.getElementById('createGameSection').style.display = 'none';
+			document.getElementById('joinGameSection').style.display = 'none';
+			document.getElementById('gameContainer').classList.remove('active');
+			document.getElementById('codeSection').style.display = 'none';
+		}
+
+		// Load leaderboard on page load
+		window.addEventListener('load', loadLeaderboard);
+	</script>
+</body>
+</html>

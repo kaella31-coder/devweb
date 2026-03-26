@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contact - Ineza's Portfolio</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header>
+		<div class="header-content">
+			<div class="logo">✨ Ineza's Portfolio</div>
+			<nav>
+				<a href="index.html">🏠 Home</a>
+				<a href="about.html">👤 About Me</a>
+				<a href="projects.html">🎨 Projects</a>
+				<a href="inspiration.html">💫 Inspiration</a>
+				<a href="game.html">🎮 Game</a>
+				<a href="contact.html">📧 Contact</a>
+			</nav>
+			<button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+		</div>
+	</header>
+
+	<div class="container">
+		<section>
+			<h2>📧 Contact Me</h2>
+			<p>Have questions or want to get in touch? Send me a message!</p>
+
+			<div style="max-width: 600px; margin: 30px auto;">
+				<div class="comment-input">
+					<textarea id="feedbackText" placeholder="Write your message here..."></textarea>
+					<button class="btn" onclick="submitFeedback()">Send Message</button>
+				</div>
+
+				<div id="feedbackMessage" style="display: none; background: #d4c4b0; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center; color: #5a4a3a;">
+					✅ Thank you for your message! I'll get back to you soon.
+				</div>
+			</div>
+
+			<div style="background: #e8dcc8; padding: 30px; border-radius: 10px; margin-top: 40px; text-align: center;">
+				<h3 style="color: #8b7b6a; margin-bottom: 15px;">📍 Other Ways to Connect</h3>
+				<p style="color: #5a4a3a; margin-bottom: 10px;">
+					<strong>Email:</strong> ineza.kaella31@ntare-louisenlund.org
+				</p>
+				<p style="color: #5a4a3a;">
+					Feel free to reach out anytime. I'd love to hear from you!
+				</p>
+			</div>
+		</section>
+	</div>
+
+	<footer>
+		<p>&copy; 2024 Ineza's Portfolio. All rights reserved.</p>
+		<p>Built with HTML, CSS, and JavaScript</p>
+	</footer>
+
+	<script src="script.js"></script>
+	<script>
+		function submitFeedback() {
+			const message = document.getElementById('feedbackText').value.trim();
+			if (!message) {
+				alert('Please write a message first!');
+				return;
+			}
+
+			// Show success message
+			document.getElementById('feedbackMessage').style.display = 'block';
+			document.getElementById('feedbackText').value = '';
+
+			// Hide message after 3 seconds
+			setTimeout(() => {
+				document.getElementById('feedbackMessage').style.display = 'none';
+			}, 3000);
+		}
+	</script>
+</body>
+</html>

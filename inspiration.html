@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Inspiration - Ineza's Portfolio</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<header>
+		<div class="header-content">
+			<div class="logo">✨ Ineza's Portfolio</div>
+			<nav>
+				<a href="index.html">🏠 Home</a>
+				<a href="about.html">👤 About Me</a>
+				<a href="projects.html">🎨 Projects</a>
+				<a href="inspiration.html">💫 Inspiration</a>
+				<a href="game.html">🎮 Game</a>
+				<a href="contact.html">📧 Contact</a>
+			</nav>
+			<button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+		</div>
+	</header>
+
+	<div class="container">
+		<section class="carousel-section">
+			<h2>💫 Inspirational Stories</h2>
+			<p>Meet inspiring people who have achieved great things:</p>
+
+			<div class="carousel">
+				<div class="carousel-slides" id="inspiration">
+					<!-- Slide 1: Paul Kagame -->
+					<div class="slide active">
+						<div class="slide-content">
+							<div class="inspiration-image">
+								<img src="https://via.placeholder.com/400x300?text=Paul+Kagame" alt="Paul Kagame">
+							</div>
+							<h3>Paul Kagame</h3>
+							<p><strong>President of Rwanda</strong></p>
+							<p>Paul Kagame is the President of Rwanda and a visionary leader who transformed his country after the 1994 genocide. He's known for his resilience, leadership, and commitment to rebuilding Rwanda into a modern, prosperous nation.</p>
+							<p><strong>Key Lesson:</strong> Resilience and vision can transform a nation. Never give up on your dreams, no matter how difficult the circumstances.</p>
+						</div>
+					</div>
+
+					<!-- Slide 2: Elon Musk -->
+					<div class="slide">
+						<div class="slide-content">
+							<div class="inspiration-image">
+								<img src="https://via.placeholder.com/400x300?text=Elon+Musk" alt="Elon Musk">
+							</div>
+							<h3>Elon Musk</h3>
+							<p><strong>Founder of Tesla & SpaceX</strong></p>
+							<p>Elon Musk is an entrepreneur and innovator who founded Tesla, SpaceX, and other companies. He's known for his ambitious goals, including making electric vehicles mainstream and making humanity multi-planetary.</p>
+							<p><strong>Key Lesson:</strong> Think big and don't be afraid to fail. Innovation requires taking risks and pushing boundaries.</p>
+						</div>
+					</div>
+
+					<!-- Slide 3: Oprah Winfrey -->
+					<div class="slide">
+						<div class="slide-content">
+							<div class="inspiration-image">
+								<img src="https://via.placeholder.com/400x300?text=Oprah+Winfrey" alt="Oprah Winfrey">
+							</div>
+							<h3>Oprah Winfrey</h3>
+							<p><strong>Media Mogul & Philanthropist</strong></p>
+							<p>Oprah Winfrey rose from poverty to become one of the most influential media personalities in the world. She's known for her authenticity, voice, and commitment to helping others.</p>
+							<p><strong>Key Lesson:</strong> Your voice matters. Use your platform to make a positive impact on the world.</p>
+						</div>
+					</div>
+
+					<!-- Slide 4: Sara Blakely -->
+					<div class="slide">
+						<div class="slide-content">
+							<div class="inspiration-image">
+								<img src="https://via.placeholder.com/400x300?text=Sara+Blakely" alt="Sara Blakely">
+							</div>
+							<h3>Sara Blakely</h3>
+							<p><strong>Founder of Spanx</strong></p>
+							<p>Sara Blakely founded Spanx with just $5,000 and became the world's youngest self-made female billionaire. She's known for her creativity, persistence, and entrepreneurial spirit.</p>
+							<p><strong>Key Lesson:</strong> Great ideas can come from simple observations. Start with what you have and grow from there.</p>
+						</div>
+					</div>
+
+					<!-- Slide 5: Melanie Perkins -->
+					<div class="slide">
+						<div class="slide-content">
+							<div class="inspiration-image">
+								<img src="https://via.placeholder.com/400x300?text=Melanie+Perkins" alt="Melanie Perkins">
+							</div>
+							<h3>Melanie Perkins</h3>
+							<p><strong>Founder of Canva</strong></p>
+							<p>Melanie Perkins founded Canva to democratize design. She believed everyone should be able to create beautiful designs, not just professionals. Canva is now valued at billions.</p>
+							<p><strong>Key Lesson:</strong> Solve problems that matter. If you can make something easier for millions of people, you've found your purpose.</p>
+						</div>
+					</div>
+
+					<!-- Slide 6: Howard Schultz -->
+					<div class="slide">
+						<div class="slide-content">
+							<div class="inspiration-image">
+								<img src="https://via.placeholder.com/400x300?text=Howard+Schultz" alt="Howard Schultz">
+							</div>
+							<h3>Howard Schultz</h3>
+							<p><strong>Founder of Starbucks</strong></p>
+							<p>Howard Schultz transformed Starbucks from a small coffee roaster into a global phenomenon. He's known for his vision of creating a "third place" between home and work.</p>
+							<p><strong>Key Lesson:</strong> Success comes from understanding your customers and creating experiences, not just products.</p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Carousel Controls -->
+				<button class="carousel-btn prev" onclick="changeInspirationSlide(-1)">❮</button>
+				<button class="carousel-btn next" onclick="changeInspirationSlide(1)">❯</button>
+			</div>
+
+			<!-- Carousel Dots -->
+			<div class="carousel-dots">
+				<span class="dot active" onclick="currentInspirationSlide(1)"></span>
+				<span class="dot" onclick="currentInspirationSlide(2)"></span>
+				<span class="dot" onclick="currentInspirationSlide(3)"></span>
+				<span class="dot" onclick="currentInspirationSlide(4)"></span>
+				<span class="dot" onclick="currentInspirationSlide(5)"></span>
+				<span class="dot" onclick="currentInspirationSlide(6)"></span>
+			</div>
+		</section>
+	</div>
+
+	<footer>
+		<p>&copy; 2024 Ineza's Portfolio. All rights reserved.</p>
+		<p>Built with HTML, CSS, and JavaScript</p>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>
